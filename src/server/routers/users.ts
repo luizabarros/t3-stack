@@ -1,8 +1,7 @@
-import { protectedProcedure } from '@/server/middleware/isAuthenticated';
-import { router } from '@/server/trpc/trpc-server';
+import { publicProcedure, router } from '@/server/trpc/trpc-server';
 
-export const usersRouter = router({
-  me: protectedProcedure.query(({ ctx }) => {
-    return ctx.user;
+export const authRouter = router({
+  me: publicProcedure.query(({ ctx }) => {
+    return ctx.session?.user ?? null;
   }),
 });

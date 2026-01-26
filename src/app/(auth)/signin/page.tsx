@@ -3,6 +3,8 @@
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { trpc } from '@/utils/trpc-client';
+import { useEffect } from 'react';
 
 import { signInSchema, SignInInput } from '@/app/schemas/signin-schema';
 
@@ -16,8 +18,11 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+
 import { useToast } from '@/hooks/use-toast';
 import { authClient } from '@/lib/auth-client';
+import Link from 'next/link';
+import { signInUser } from '@/app/actions/signIn';
 
 export default function SignIn() {
   const router = useRouter();
@@ -30,20 +35,31 @@ export default function SignIn() {
       password: '',
     },
   });
+
+  const { data: user, isLoading } = trpc.auth.me.useQuery();
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (user) {
+      router.replace('/dashboard');
+    }
+  }, [user, isLoading, router]);
+
   const onSubmit = async (data: SignInInput) => {
     try {
-      await authClient.signIn.email({
-        email: data.email,
-        password: data.password,
-      });
+      await signInUser(data.email, data.password);
 
       toast({
         title: 'Login realizado',
-        description: 'Bem-vinda de volta!',
+        description: 'Bem-vindo de volta!',
       });
 
-      router.push('/dashboard');
-    } catch {
+      router.refresh();
+      router.replace('/dashboard');
+    } catch(error) {
+      console.log(error);
+
       toast({
         variant: 'destructive',
         title: 'Erro ao entrar',
@@ -97,6 +113,16 @@ export default function SignIn() {
               ? 'Entrando...'
               : 'Entrar'}
           </Button>
+
+          <div className="text-center text-sm text-muted-foreground">
+            Não tem conta?{' '}
+            <Link
+              href="/signup"
+              className="font-medium text-primary hover:underline"
+            >
+              Criar
+            </Link>
+          </div>
         </form>
       </Form>
     </div>

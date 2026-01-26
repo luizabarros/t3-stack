@@ -15,6 +15,41 @@
       "when": 1769383342549,
       "tag": "0001_init",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1769443750738,
+      "tag": "0002_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1769444732913,
+      "tag": "0003_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1769446731233,
+      "tag": "0004_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1769446978416,
+      "tag": "0005_init",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1769447144351,
+      "tag": "0006_init",
+      "breakpoints": true
     }
   ]
 }

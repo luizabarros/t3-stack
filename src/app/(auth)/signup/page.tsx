@@ -5,6 +5,8 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 import { signUpSchema, SignUpInput } from '@/app/schemas/signup-schema';
+import { trpc } from '@/utils/trpc-client';
+import { useEffect } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -16,8 +18,11 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
+
 import { useToast } from '@/hooks/use-toast';
 import { authClient } from '@/lib/auth-client';
+import Link from 'next/link';
+import { signUpUser } from '@/app/actions/signUp';
 
 export default function SignUp() {
   const router = useRouter();
@@ -28,16 +33,24 @@ export default function SignUp() {
     defaultValues: {
       email: '',
       password: '',
+      confirmPassword: '',
+      name: '',
     },
   });
 
+  const { data: user, isLoading } = trpc.auth.me.useQuery();
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    if (user) {
+      router.replace('/dashboard');
+    }
+  }, [user, isLoading, router]);
+
   const onSubmit = async (data: SignUpInput) => {
     try {
-      await authClient.signUp.email({
-        email: data.email,
-        password: data.password,
-        name: data.name,
-      });
+      await signUpUser(data.name, data.email, data.password);
 
       toast({
         title: 'Conta criada com sucesso',
@@ -46,6 +59,8 @@ export default function SignUp() {
 
       router.push('/dashboard');
     } catch (err) {
+      console.log(err);
+
       toast({
         variant: 'destructive',
         title: 'Erro ao cadastrar',
@@ -105,6 +120,20 @@ export default function SignUp() {
             )}
           />
 
+          <FormField
+            control={form.control}
+            name="confirmPassword"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Confirmar senha</FormLabel>
+                <FormControl>
+                  <Input type="password" placeholder="Confirme a senha" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+
           <Button
             type="submit"
             disabled={form.formState.isSubmitting}
@@ -113,6 +142,16 @@ export default function SignUp() {
               ? 'Criando conta...'
               : 'Criar conta'}
           </Button>
+
+          <div className="text-center text-sm text-muted-foreground">
+            Já possui uma conta?{' '}
+            <Link
+              href="/signin"
+              className="font-medium text-primary hover:underline"
+            >
+              Faça login
+            </Link>
+          </div>
         </form>
       </Form>
     </div>

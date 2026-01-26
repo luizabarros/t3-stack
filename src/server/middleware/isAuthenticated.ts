@@ -3,7 +3,7 @@ import { Errors } from '../trpc/errors';
 
 export const isAuthenticated = trpc.middleware(({ ctx, next }) => {
   if (!ctx.session || !ctx.session.user) {
-    throw Errors.USER_NOT_FOUND();
+    throw Errors.UNAUTHORIZED();
   }
   return next({
     ctx: {

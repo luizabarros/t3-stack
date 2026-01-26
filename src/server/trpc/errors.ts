@@ -18,6 +18,12 @@ export const Errors = {
         code: 'FORBIDDEN',
         message: 'Você não tem permissão para acessar esta tarefa',
     }),
+    
+    UNAUTHORIZED: () =>
+    new TRPCError({
+        code: 'UNAUTHORIZED',
+        message: 'Usuário não autenticado',
+    }),
 
     INVALID_INPUT: (details?: string) =>
     new TRPCError({

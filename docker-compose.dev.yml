@@ -22,9 +22,15 @@ services:
     volumes:
       - ./:/app                
       - /app/node_modules     
+      - /app/.next 
     env_file:
       - .env
-    command: sh -c "npm install && npx drizzle-kit generate --name init && npx drizzle-kit push && rm -rf .next && npm run dev"
+    command: sh -c "
+        npm install &&
+        npx drizzle-kit generate --name init &&
+        npx drizzle-kit push &&
+        npm run dev
+      "
     ports:
       - "3000:3000"
     depends_on:

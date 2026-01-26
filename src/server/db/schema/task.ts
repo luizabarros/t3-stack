@@ -9,7 +9,7 @@ export const tasks = pgTable("tasks", {
   status: taskStatusEnum("status")
     .default("pending")
     .notNull(),
-  userId: uuid("user_id")
+  userId: text("user_id")
     .references(() => users.id)
     .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
