@@ -53,17 +53,18 @@ export const tasksRouter = router({
       const offset = (input.page - 1) * input.limit;
 
       const data = await db
-        .select()
-        .from(tasks)
-        .where(and(...filters))
-        .limit(input.limit)
-        .offset(offset);
+      .select({
+        id: tasks.id,
+        title: tasks.title,
+        status: tasks.status,
+        total: sql<number>`count(*) OVER()`,
+      })
+      .from(tasks)
+      .where(and(...filters))
+      .limit(input.limit)
+      .offset(offset);
 
-      const total = await db
-        .select({ count: sql<number>`count(*)` })
-        .from(tasks)
-        .where(and(...filters))
-        .then(r => Number(r[0].count));
+      const total = data.length ? data[0].total : 0;
 
       return {
         data,
