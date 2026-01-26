@@ -7,8 +7,15 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const nextHeaders = await headers(); 
+
+  const plainHeaders: Record<string, string> = {};
+  for (const [key, value] of nextHeaders.entries()) {
+    plainHeaders[key] = value;
+  }
+
   const session = await auth.api.getSession({
-    headers: headers(),
+    headers: plainHeaders,
   });
 
   if (!session) {

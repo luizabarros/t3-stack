@@ -3,11 +3,12 @@
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-
-import { signUpSchema, SignUpInput } from '@/app/schemas/signup-schema';
 import { trpc } from '@/utils/trpc-client';
 import { useEffect } from 'react';
+import { Loader2 } from 'lucide-react';
 
+import { signUpSchema, SignUpInput } from '@/app/schemas/signup-schema';
+import { signUpUser } from '@/app/actions/signUp';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -18,11 +19,8 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-
 import { useToast } from '@/hooks/use-toast';
-import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
-import { signUpUser } from '@/app/actions/signUp';
 
 export default function SignUp() {
   const router = useRouter();
@@ -41,9 +39,7 @@ export default function SignUp() {
   const { data: user, isLoading } = trpc.auth.me.useQuery();
 
   useEffect(() => {
-    if (isLoading) return;
-
-    if (user) {
+    if (!isLoading && user) {
       router.replace('/dashboard');
     }
   }, [user, isLoading, router]);
@@ -57,10 +53,8 @@ export default function SignUp() {
         description: 'Você já pode acessar o dashboard.',
       });
 
-      router.push('/dashboard');
+      router.replace('/dashboard');
     } catch (err) {
-      console.log(err);
-
       toast({
         variant: 'destructive',
         title: 'Erro ao cadastrar',
@@ -68,6 +62,14 @@ export default function SignUp() {
       });
     }
   };
+
+  if (isLoading || user) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto mt-20 max-w-md rounded border p-6">
@@ -82,13 +84,13 @@ export default function SignUp() {
             control={form.control}
             name="name"
             render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Nome</FormLabel>
-                  <FormControl>
-                    <Input type="text" placeholder="Nome" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
+              <FormItem>
+                <FormLabel>Nome</FormLabel>
+                <FormControl>
+                  <Input type="text" placeholder="Nome" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
             )}
           />
 

@@ -1,20 +1,19 @@
-"use server";
-
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
+import { authClient } from "@/lib/auth-client";
 
 export async function signUpUser(name: string, email: string, password: string) {
   try {
-    const result = await auth.api.signUpEmail({
-      body: { name, email, password },
-      headers: headers(), 
+    const { data, error } = await authClient.signUp.email({
+      name,
+      email,
+      password,
+      callbackURL: "/dashboard",
     });
 
-    if (!result.user) {
-      throw new Error("Não foi possível criar a conta");
+    if (error) {
+      throw new Error(error.message || "Não foi possível criar a conta");
     }
 
-    return result;
+    return data;
   } catch (err) {
     console.error("SignUp error:", err);
     throw err;

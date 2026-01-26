@@ -1,6 +1,6 @@
 import { pgTable, text, timestamp, uuid } from "drizzle-orm/pg-core";
-import { users } from "@/server/db/schema/user";
 import { taskStatusEnum } from "@/server/db/schema/enums";
+import { user } from "@/server/db/schema/auth";
 
 export const tasks = pgTable("tasks", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -10,7 +10,7 @@ export const tasks = pgTable("tasks", {
     .default("pending")
     .notNull(),
   userId: text("user_id")
-    .references(() => users.id)
+    .references(() => user.id)
     .notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
   updatedAt: timestamp("updated_at")

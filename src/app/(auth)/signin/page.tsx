@@ -5,9 +5,10 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { trpc } from '@/utils/trpc-client';
 import { useEffect } from 'react';
+import { Loader2 } from 'lucide-react';
 
 import { signInSchema, SignInInput } from '@/app/schemas/signin-schema';
-
+import { signInUser } from '@/app/actions/signIn';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -18,11 +19,8 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-
 import { useToast } from '@/hooks/use-toast';
-import { authClient } from '@/lib/auth-client';
 import Link from 'next/link';
-import { signInUser } from '@/app/actions/signIn';
 
 export default function SignIn() {
   const router = useRouter();
@@ -39,9 +37,7 @@ export default function SignIn() {
   const { data: user, isLoading } = trpc.auth.me.useQuery();
 
   useEffect(() => {
-    if (isLoading) return;
-
-    if (user) {
+    if (!isLoading && user) {
       router.replace('/dashboard');
     }
   }, [user, isLoading, router]);
@@ -55,11 +51,8 @@ export default function SignIn() {
         description: 'Bem-vindo de volta!',
       });
 
-      router.refresh();
       router.replace('/dashboard');
     } catch(error) {
-      console.log(error);
-
       toast({
         variant: 'destructive',
         title: 'Erro ao entrar',
@@ -67,6 +60,14 @@ export default function SignIn() {
       });
     }
   };
+
+  if (isLoading || user) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto mt-20 max-w-md rounded border p-6">
