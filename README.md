@@ -117,17 +117,13 @@ O comando irá instalar dependências, executar migrações com Drizzle e inicia
 
 Acesse a aplicação e teste as funcionalidades de autenticação, dashboard e tasks.
 
-Decisões Técnicas e Arquiteturais
+## Decisões Técnicas e Arquiteturais (Resumo)
 
-- Tipagem forte ponta a ponta com TypeScript + Zod + tRPC
+- Tipagem forte ponta a ponta: **TypeScript + Zod + tRPC**
+- Validação única de schemas compartilhada entre frontend e backend
+- Regras de negócio isoladas no backend, apresentação no frontend
+- Docker para simplicidade e isolamento de ambiente
+- Pipeline de CI: lint, testes unitários e auditoria de segurança
+- Componentes reutilizáveis e acessíveis: **shadcn/ui + TailwindCSS**
 
-- Validação única de schemas, compartilhada entre frontend e backend
-
-- Separação clara entre regras de negócio (backend) e apresentação (frontend)
-
-- Docker utilizado para simplicidade, consistência e isolamento do ambiente
-
-- CI para validação automática de lint, testes e segurança, garantindo qualidade
-
-- Componentes reutilizáveis e acessíveis com shadcn/ui e TailwindCSS
 ```
