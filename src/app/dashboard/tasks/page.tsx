@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { trpc } from '@/utils/trpc-client';
 import { Task } from '@/app/schemas/task-schema';
 import { toast } from '@/hooks/use-toast';
@@ -13,13 +13,35 @@ import { Loader2 } from 'lucide-react';
 export default function TasksPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const [taskBeingEdited, setTaskBeingEdited] = useState<Task | null>(null);
-  const TASKS_PER_PAGE = 10;
+  const [tasksPerPage, setTasksPerPage] = useState(10);
+
+  useEffect(() => {
+    const updateTasksPerPage = () => {
+      const width = window.innerWidth;
+
+      if (width < 640) {
+        // celular
+        setTasksPerPage(5);
+      } else if (width < 1024) {
+        // tablet
+        setTasksPerPage(8);
+      } else {
+        // desktop
+        setTasksPerPage(10);
+      }
+    };
+
+    updateTasksPerPage();
+
+    window.addEventListener('resize', updateTasksPerPage);
+    return () => window.removeEventListener('resize', updateTasksPerPage);
+  }, []);
 
   const {
     data: tasksData,
     isLoading,
     refetch,
-  } = trpc.tasks.list.useQuery({ page: currentPage, limit: TASKS_PER_PAGE });
+  } = trpc.tasks.list.useQuery({ page: currentPage, limit: tasksPerPage });
 
   const createTaskMutation = trpc.tasks.create.useMutation({
     onSuccess: () => {
@@ -48,12 +70,12 @@ export default function TasksPage() {
       <div className="flex h-screen items-center justify-center">
         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
       </div>
-    )
+    );
   }
 
   return (
     <div className="space-y-4">
-      <TaskFormDialog 
+      <TaskFormDialog
         onSubmit={async (data) => {
           await createTaskMutation.mutateAsync(data);
         }}
@@ -61,9 +83,7 @@ export default function TasksPage() {
       />
 
       {tasksData?.data.length === 0 ? (
-        <p className="text-center text-gray-500 mt-4">
-          Nenhuma tarefa encontrada.
-        </p>
+        <p className="text-center text-gray-500 mt-4">Nenhuma tarefa encontrada.</p>
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -81,7 +101,7 @@ export default function TasksPage() {
               />
             ))}
           </div>
-        
+
           <PaginationControls
             currentPage={currentPage}
             totalPages={tasksData?.pagination.totalPages || 1}
@@ -89,7 +109,6 @@ export default function TasksPage() {
           />
         </>
       )}
-
     </div>
   );
 }

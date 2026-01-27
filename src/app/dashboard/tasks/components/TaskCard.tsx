@@ -1,6 +1,6 @@
 'use client';
 
-import { Task } from '@/app/schemas/task-schema';
+import { Task, UpdateTaskInput } from '@/app/schemas/task-schema';
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Edit2, Trash2 } from 'lucide-react';
@@ -11,7 +11,7 @@ interface Props {
   task: Task;
   onEdit: () => void;
   onDelete: () => void;
-  updateTask: (data: any) => Promise<void>;
+  updateTask: (data: UpdateTaskInput) => Promise<void>;
   taskBeingEdited: Task | null;
   setTaskBeingEdited: (task: Task | null) => void;
 }
@@ -44,9 +44,7 @@ export default function TaskCard({
             variant="ghost"
             size="sm"
             onClick={() => {
-              const confirmed = window.confirm(
-                'Tem certeza que deseja deletar esta tarefa?'
-              );
+              const confirmed = window.confirm('Tem certeza que deseja deletar esta tarefa?');
               if (confirmed) {
                 onDelete();
               }
