@@ -26,7 +26,7 @@ export function Sidebar() {
   const handleSignOut = async () => {
     try {
       await authClient.signOut();
-      router.push('/signin');
+      window.location.href = '/signin';
     } catch (err) {
       console.error('Erro ao sair:', err);
     }
