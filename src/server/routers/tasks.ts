@@ -7,11 +7,7 @@ import { z } from 'zod';
 import { Errors } from '@/server/trpc/errors';
 
 async function getTaskOrThrow(taskId: string, userId: string) {
-  const taskArr = await db
-    .select()
-    .from(tasks)
-    .where(eq(tasks.id, taskId))
-    .limit(1);
+  const taskArr = await db.select().from(tasks).where(eq(tasks.id, taskId)).limit(1);
 
   const task = taskArr[0];
   if (!task) throw Errors.TASK_NOT_FOUND();
@@ -27,7 +23,7 @@ export const tasksRouter = router({
         title: z.string().min(1),
         description: z.string().optional(),
         status: z.enum(['pending', 'in_progress', 'completed']).optional(),
-      })
+      }),
     )
     .mutation(async ({ input, ctx }) => {
       return await db.insert(tasks).values({
@@ -44,7 +40,7 @@ export const tasksRouter = router({
         status: z.enum(['pending', 'in_progress', 'completed']).optional(),
         page: z.number().min(1).default(1),
         limit: z.number().min(1).max(100).default(10),
-      })
+      }),
     )
     .query(async ({ ctx, input }) => {
       const filters = [eq(tasks.userId, ctx.user.id)];
@@ -53,16 +49,17 @@ export const tasksRouter = router({
       const offset = (input.page - 1) * input.limit;
 
       const data = await db
-      .select({
-        id: tasks.id,
-        title: tasks.title,
-        status: tasks.status,
-        total: sql<number>`count(*) OVER()`,
-      })
-      .from(tasks)
-      .where(and(...filters))
-      .limit(input.limit)
-      .offset(offset);
+        .select({
+          id: tasks.id,
+          title: tasks.title,
+          description: tasks.description,
+          status: tasks.status,
+          total: sql<number>`count(*) OVER()`,
+        })
+        .from(tasks)
+        .where(and(...filters))
+        .limit(input.limit)
+        .offset(offset);
 
       const total = data.length ? data[0].total : 0;
 
@@ -84,7 +81,7 @@ export const tasksRouter = router({
         title: z.string(),
         description: z.string().optional(),
         status: z.enum(['pending', 'in_progress', 'completed']).optional(),
-      })
+      }),
     )
     .mutation(async ({ input, ctx }) => {
       await getTaskOrThrow(input.id, ctx.user.id);

@@ -1,0 +1,53 @@
+'use client';
+
+import { Task } from '@/app/schemas/task-schema';
+import { Card, CardHeader, CardTitle, CardContent, Button } from '@/components/ui';
+import { Edit2, Trash2 } from 'lucide-react';
+import TaskFormDialog from './TaskFormDialog';
+import { taskStatusMap } from '@/utils/task';
+
+interface Props {
+  task: Task;
+  onEdit: () => void;
+  onDelete: () => void;
+  updateTask: (data: any) => Promise<void>;
+  taskBeingEdited: Task | null;
+  setTaskBeingEdited: (task: Task | null) => void;
+}
+
+export default function TaskCard({
+  task,
+  onEdit,
+  onDelete,
+  updateTask,
+  taskBeingEdited,
+  setTaskBeingEdited,
+}: Props) {
+  return (
+    <Card>
+      <CardHeader className="flex justify-between items-start">
+        <CardTitle>{task.title}</CardTitle>
+        <div className="flex space-x-2">
+          <TaskFormDialog
+            task={taskBeingEdited?.id === task.id ? taskBeingEdited : null}
+            onSubmit={updateTask}
+            submitLabel="Atualizar"
+            triggerButton={
+              <Button variant="ghost" size="sm" onClick={onEdit}>
+                <Edit2 className="w-4 h-4" />
+              </Button>
+            }
+            setTaskBeingEdited={setTaskBeingEdited}
+          />
+          <Button variant="ghost" size="sm" onClick={onDelete}>
+            <Trash2 className="w-4 h-4 text-red-500" />
+          </Button>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <p>{task.description}</p>
+        <p>Status: {taskStatusMap[task.status]}</p>
+      </CardContent>
+    </Card>
+  );
+}

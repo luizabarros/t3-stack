@@ -76,10 +76,7 @@ export default function SignUp() {
       <h1 className="mb-4 text-2xl font-semibold">Criar conta</h1>
 
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <FormField
             control={form.control}
             name="name"
@@ -136,21 +133,13 @@ export default function SignUp() {
             )}
           />
 
-          <Button
-            type="submit"
-            disabled={form.formState.isSubmitting}
-          >
-            {form.formState.isSubmitting
-              ? 'Criando conta...'
-              : 'Criar conta'}
+          <Button type="submit" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? 'Criando conta...' : 'Criar conta'}
           </Button>
 
           <div className="text-center text-sm text-muted-foreground">
             Já possui uma conta?{' '}
-            <Link
-              href="/signin"
-              className="font-medium text-primary hover:underline"
-            >
+            <Link href="/signin" className="font-medium text-primary hover:underline">
               Faça login
             </Link>
           </div>

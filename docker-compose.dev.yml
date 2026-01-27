@@ -1,4 +1,4 @@
-version: "3.9"
+version: '3.9'
 
 services:
   postgres:
@@ -7,11 +7,11 @@ services:
     env_file:
       - .env
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - '${POSTGRES_PORT}:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $POSTGRES_USER"]
+      test: ['CMD-SHELL', 'pg_isready -U $POSTGRES_USER']
       interval: 5s
       retries: 5
 
@@ -20,19 +20,19 @@ services:
     container_name: t3_next
     working_dir: /app
     volumes:
-      - ./:/app                
-      - /app/node_modules     
-      - /app/.next 
+      - ./:/app
+      - /app/node_modules
+      - /app/.next
     env_file:
       - .env
     command: sh -c "
-        npm install &&
-        npx drizzle-kit generate --name init &&
-        npx drizzle-kit push &&
-        npm run dev
+      npm install &&
+      npx drizzle-kit generate --name init &&
+      npx drizzle-kit push &&
+      npm run dev
       "
     ports:
-      - "3000:3000"
+      - '3000:3000'
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,12 +1,13 @@
-import { betterAuth } from "better-auth";
-import { drizzleAdapter } from "better-auth/adapters/drizzle";
-import { db } from "@/server/db";
-import { user, account, session, verification } from "@/server/db/schema/auth";
-import bcrypt from "bcryptjs";
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { db } from '@/server/db';
+import { user, account, session, verification } from '@/server/db/schema/auth';
+import { nextCookies } from 'better-auth/next-js';
+import bcrypt from 'bcryptjs';
 
 export const auth = betterAuth({
   adapter: drizzleAdapter(db, {
-    provider: "pg",
+    provider: 'pg',
     schema: {
       user,
       account,
@@ -22,4 +23,5 @@ export const auth = betterAuth({
         bcrypt.compare(password, hash),
     },
   },
+  plugins: [nextCookies()],
 });

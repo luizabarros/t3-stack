@@ -1,20 +1,19 @@
-import { authClient } from "@/lib/auth-client";
+'use server';
+
+import { auth } from '@/lib/auth';
 
 export async function signInUser(email: string, password: string) {
-  try {
-    const { data, error } = await authClient.signIn.email({
+  const result = await auth.api.signInEmail({
+    body: {
       email,
       password,
-      callbackURL: "/dashboard",
-    });
+      callbackURL: '/dashboard',
+    },
+  });
 
-    if (error) {
-      throw new Error(error.message || "Email ou senha inválidos");
-    }
-
-    return data;
-  } catch (err) {
-    console.error("SignIn error:", err);
-    throw err;
+  if (!result || !result.user) {
+    throw new Error('Email ou senha inválidos');
   }
+
+  return result.user;
 }

@@ -1,9 +1,9 @@
-import { drizzle } from "drizzle-orm/node-postgres";
-import { Pool } from "pg";
-import { env } from "@/server/env";
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
+import { env } from '@/server/env';
 
-export * from "@/server/db/schema/auth";
-export * from "@/server/db/schema/task";
+export * from '@/server/db/schema/auth';
+export * from '@/server/db/schema/task';
 
 const pool = new Pool({
   connectionString: env.DATABASE_URL,

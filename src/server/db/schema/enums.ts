@@ -1,7 +1,3 @@
-import { pgEnum } from "drizzle-orm/pg-core";
+import { pgEnum } from 'drizzle-orm/pg-core';
 
-export const taskStatusEnum = pgEnum("task_status", [
-  "pending",
-  "in_progress",
-  "completed",
-]);
+export const taskStatusEnum = pgEnum('task_status', ['pending', 'in_progress', 'completed']);

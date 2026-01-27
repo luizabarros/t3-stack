@@ -52,7 +52,7 @@ export default function SignIn() {
       });
 
       router.replace('/dashboard');
-    } catch(error) {
+    } catch (error) {
       toast({
         variant: 'destructive',
         title: 'Erro ao entrar',
@@ -74,10 +74,7 @@ export default function SignIn() {
       <h1 className="mb-4 text-2xl font-semibold">Entrar</h1>
 
       <Form {...form}>
-        <form
-          onSubmit={form.handleSubmit(onSubmit)}
-          className="flex flex-col gap-4"
-        >
+        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <FormField
             control={form.control}
             name="email"
@@ -106,21 +103,13 @@ export default function SignIn() {
             )}
           />
 
-          <Button
-            type="submit"
-            disabled={form.formState.isSubmitting}
-          >
-            {form.formState.isSubmitting
-              ? 'Entrando...'
-              : 'Entrar'}
+          <Button type="submit" disabled={form.formState.isSubmitting}>
+            {form.formState.isSubmitting ? 'Entrando...' : 'Entrar'}
           </Button>
 
           <div className="text-center text-sm text-muted-foreground">
             Não tem conta?{' '}
-            <Link
-              href="/signup"
-              className="font-medium text-primary hover:underline"
-            >
+            <Link href="/signup" className="font-medium text-primary hover:underline">
               Criar
             </Link>
           </div>
