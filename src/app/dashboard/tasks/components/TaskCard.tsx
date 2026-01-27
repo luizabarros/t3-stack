@@ -1,7 +1,8 @@
 'use client';
 
 import { Task } from '@/app/schemas/task-schema';
-import { Card, CardHeader, CardTitle, CardContent, Button } from '@/components/ui';
+import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Button } from '@/components/ui/button';
 import { Edit2, Trash2 } from 'lucide-react';
 import TaskFormDialog from './TaskFormDialog';
 import { taskStatusMap } from '@/utils/task';

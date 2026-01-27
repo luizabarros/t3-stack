@@ -1,15 +1,9 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import {
-  Button,
-  Input,
-  Dialog,
-  DialogTrigger,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Loader2 } from 'lucide-react';
 import { Task, updateTaskSchema, createTaskSchema } from '@/app/schemas/task-schema';
 import { z } from 'zod';

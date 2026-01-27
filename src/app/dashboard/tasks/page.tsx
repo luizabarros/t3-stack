@@ -5,9 +5,9 @@ import { trpc } from '@/utils/trpc-client';
 import { Task } from '@/app/schemas/task-schema';
 import { toast } from '@/hooks/use-toast';
 
-import TaskCard from '@/components/tasks/TaskCard';
-import TaskFormDialog from '@/components/tasks/TaskFormDialog';
-import PaginationControls from '@/components/tasks/PaginationControls';
+import TaskCard from '@/app/dashboard/tasks/components/TaskCard';
+import TaskFormDialog from '@/app/dashboard/tasks/components/TaskFormDialog';
+import PaginationControls from '@/app/dashboard/components/PaginationControls';
 
 export default function TasksPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,21 +46,34 @@ export default function TasksPage() {
 
   return (
     <div className="space-y-4">
-      <TaskFormDialog onSubmit={createTaskMutation.mutateAsync} submitLabel="Criar" />
+      <TaskFormDialog 
+        onSubmit={async (data) => {
+          await createTaskMutation.mutateAsync(data);
+        }}
+        submitLabel="Criar"
+      />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {tasksData?.data.map((task: Task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            onEdit={() => setTaskBeingEdited(task)}
-            onDelete={() => deleteTaskMutation.mutate({ id: task.id })}
-            updateTask={updateTaskMutation.mutateAsync}
-            taskBeingEdited={taskBeingEdited}
-            setTaskBeingEdited={setTaskBeingEdited}
-          />
-        ))}
-      </div>
+      {tasksData?.data.length === 0 ? (
+        <p className="text-center text-gray-500 mt-4">
+          Nenhuma tarefa encontrada.
+        </p>
+      ) : (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {tasksData?.data.map((task: Task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              onEdit={() => setTaskBeingEdited(task)}
+              onDelete={() => deleteTaskMutation.mutate({ id: task.id })}
+              updateTask={async (data) => {
+                await updateTaskMutation.mutateAsync(data);
+              }}
+              taskBeingEdited={taskBeingEdited}
+              setTaskBeingEdited={setTaskBeingEdited}
+            />
+          ))}
+        </div>
+      )}
 
       <PaginationControls
         currentPage={currentPage}
