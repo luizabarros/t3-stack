@@ -6,7 +6,7 @@ import { nextCookies } from 'better-auth/next-js';
 import bcrypt from 'bcryptjs';
 
 export const auth = betterAuth({
-  adapter: drizzleAdapter(db, {
+  database: drizzleAdapter(db, {
     provider: 'pg',
     schema: {
       user,

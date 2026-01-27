@@ -104,7 +104,7 @@ Foram implementados apenas **testes unitários**, com foco na validação da ló
 1. Clone o repositório:
 
 ```bash
-git clone <REPO_URL>
+git clone
 cd t3-saas-challenge
 
 Configure as variáveis de ambiente em .env (ex.: banco de dados, porta, secret do Better Auth)
