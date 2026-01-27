@@ -1,11 +1,24 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
+import { authClient } from '@/lib/auth-client';
 
 export function Sidebar() {
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    try {
+      await authClient.signOut();
+      router.push("/signin");
+    } catch (err) {
+      console.error("Erro ao sair:", err);
+    }
+  };
+
   return (
     <aside className="flex flex-col w-64 h-screen border-r border-gray-200 bg-white">
       <ScrollArea className="flex-1 p-6">
@@ -40,7 +53,7 @@ export function Sidebar() {
       <Separator />
 
       <div className="p-6">
-        <Button variant="outline" className="w-full">
+        <Button variant="outline" className="w-full" onClick={handleSignOut}>
           Sair
         </Button>
       </div>
