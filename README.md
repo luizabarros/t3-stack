@@ -64,7 +64,7 @@ A aplicação utiliza obrigatoriamente as seguintes tecnologias:
 
 A infraestrutura do projeto foi mantida simples e alinhada ao escopo do desafio, utilizando **Docker** apenas para a aplicação e o banco de dados, com execução das migrações a partir do próprio container da aplicação.
 
-Foi implementado um pipeline de **Integração Contínua (CI)** para validar automaticamente lint, testes unitários e verificações básicas de segurança com `npm audit` e **Trivy**, garantindo qualidade e prevenção de regressões sem adicionar complexidade desnecessária.
+Foi implementado um pipeline de **Integração Contínua (CI)** para verificações básicas de segurança com `npm audit` e **Trivy**, garantindo qualidade e prevenção de regressões sem adicionar complexidade desnecessária.
 
 Um fluxo de **CD** não foi incluído por não haver ambiente de deploy previsto, e a configuração do CI foi realizada após a estabilização da base do projeto, evitando retrabalho comum em configurações prematuras.
 
