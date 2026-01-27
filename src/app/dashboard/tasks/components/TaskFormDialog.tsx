@@ -20,10 +20,13 @@ import {
 } from '@/app/schemas/task-schema';
 import { z } from 'zod';
 import { toast } from '@/hooks/use-toast';
+import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from '@/components/ui/select';
+
+type TaskFormData = CreateTaskInput | UpdateTaskInput;
 
 interface Props {
   task?: Task | null;
-  onSubmit: (data: CreateTaskInput | UpdateTaskInput) => Promise<void>;
+  onSubmit: (data: Partial<TaskFormData> & { id?: string }) => Promise<void>;
   submitLabel: string;
   triggerButton?: React.ReactNode;
   setTaskBeingEdited?: (task: Task | null) => void;
@@ -54,20 +57,17 @@ export default function TaskFormDialog({
     try {
       const schema = task ? updateTaskSchema : createTaskSchema;
       const validated = schema.parse({
-        id: task?.id,
+        ...(task ? { id: task.id } : {}),
         title,
         description,
         status,
       });
-
       await onSubmit(validated);
-
       if (!task) {
         setTitle('');
         setDescription('');
         setStatus('pending');
       }
-
       setTaskBeingEdited?.(task || null);
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -99,11 +99,17 @@ export default function TaskFormDialog({
         </DialogHeader>
         <div className="space-y-2">
           <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" />
-          <Input
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            placeholder="Descrição"
-          />
+          <Input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descrição" />
+          <Select value={status} onValueChange={(val) => setStatus(val as Task['status'])}>
+            <SelectTrigger>
+              <SelectValue>{taskStatusMap[status]}</SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="pending">Pendente</SelectItem>
+              <SelectItem value="in_progress">Em andamento</SelectItem>
+              <SelectItem value="completed">Concluída</SelectItem>
+            </SelectContent>
+          </Select>
           <Button onClick={handleSubmit} disabled={loading}>
             {loading && <Loader2 className="w-4 h-4 animate-spin mr-2" />}
             {submitLabel}
@@ -113,3 +119,9 @@ export default function TaskFormDialog({
     </Dialog>
   );
 }
+
+export const taskStatusMap: Record<string, string> = {
+  pending: 'Pendente',
+  in_progress: 'Em andamento',
+  completed: 'Concluída',
+};

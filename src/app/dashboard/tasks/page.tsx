@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { trpc } from '@/utils/trpc-client';
-import { Task } from '@/app/schemas/task-schema';
+import { CreateTaskInput, Task } from '@/app/schemas/task-schema';
 import { toast } from '@/hooks/use-toast';
 
 import TaskCard from '@/app/dashboard/tasks/components/TaskCard';
@@ -77,7 +77,7 @@ export default function TasksPage() {
     <div className="space-y-4">
       <TaskFormDialog
         onSubmit={async (data) => {
-          await createTaskMutation.mutateAsync(data);
+          await createTaskMutation.mutateAsync(data as CreateTaskInput);
         }}
         submitLabel="Criar"
       />

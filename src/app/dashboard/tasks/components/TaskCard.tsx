@@ -28,10 +28,12 @@ export default function TaskCard({
     <Card>
       <CardHeader className="flex justify-between items-start">
         <CardTitle>{task.title}</CardTitle>
-        <div className="flex space-x-2 justify-end">
+        <div className="w-full flex space-x-2 justify-end">
           <TaskFormDialog
             task={taskBeingEdited?.id === task.id ? taskBeingEdited : null}
-            onSubmit={updateTask}
+            onSubmit={(data) =>
+              updateTask({ ...data, id: task.id } as UpdateTaskInput)
+            }
             submitLabel="Atualizar"
             triggerButton={
               <Button variant="ghost" size="sm" onClick={onEdit}>

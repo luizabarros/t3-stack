@@ -1,5 +1,6 @@
 import { Task } from '@/app/schemas/task-schema';
 import { Badge } from '@/components/ui/badge';
+import { taskStatusMap } from '@/utils/task';
 
 interface TaskTimelineProps {
   tasks: Task[];
@@ -34,7 +35,7 @@ export function TaskTimeline({ tasks }: TaskTimelineProps) {
           >
             <span>{task.title}</span>
             <Badge variant={statusToBadgeVariant(task.status)}>
-              {task.status.charAt(0).toUpperCase() + task.status.slice(1)}
+              <p>Status: {taskStatusMap[task.status]}</p>
             </Badge>
           </div>
         ))
