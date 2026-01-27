@@ -28,7 +28,7 @@ export default function TaskCard({
     <Card>
       <CardHeader className="flex justify-between items-start">
         <CardTitle>{task.title}</CardTitle>
-        <div className="flex space-x-2">
+        <div className="flex space-x-2 justify-end">
           <TaskFormDialog
             task={taskBeingEdited?.id === task.id ? taskBeingEdited : null}
             onSubmit={updateTask}
@@ -40,7 +40,18 @@ export default function TaskCard({
             }
             setTaskBeingEdited={setTaskBeingEdited}
           />
-          <Button variant="ghost" size="sm" onClick={onDelete}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              const confirmed = window.confirm(
+                'Tem certeza que deseja deletar esta tarefa?'
+              );
+              if (confirmed) {
+                onDelete();
+              }
+            }}
+          >
             <Trash2 className="w-4 h-4 text-red-500" />
           </Button>
         </div>

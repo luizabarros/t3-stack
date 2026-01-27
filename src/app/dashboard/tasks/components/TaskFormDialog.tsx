@@ -3,7 +3,13 @@
 import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 import { Loader2 } from 'lucide-react';
 import { Task, updateTaskSchema, createTaskSchema } from '@/app/schemas/task-schema';
 import { z } from 'zod';
@@ -41,15 +47,29 @@ export default function TaskFormDialog({
     setLoading(true);
     try {
       const schema = task ? updateTaskSchema : createTaskSchema;
-      const validated = schema.parse({ id: task?.id, title, description, status });
+      const validated = schema.parse({
+        id: task?.id,
+        title,
+        description,
+        status,
+      });
+
       await onSubmit(validated);
-      setTitle('');
-      setDescription('');
-      setStatus('pending');
-      setTaskBeingEdited?.(null);
+
+      if (!task) {
+        setTitle('');
+        setDescription('');
+        setStatus('pending');
+      }
+
+      setTaskBeingEdited?.(task || null);
     } catch (error) {
       if (error instanceof z.ZodError) {
-        toast({ title: 'Erro', description: error.errors[0]?.message, variant: 'destructive' });
+        toast({
+          title: 'Erro',
+          description: error.errors[0]?.message,
+          variant: 'destructive',
+        });
       }
     } finally {
       setLoading(false);
@@ -70,7 +90,11 @@ export default function TaskFormDialog({
           <DialogTitle>{submitLabel} Tarefa</DialogTitle>
         </DialogHeader>
         <div className="space-y-2">
-          <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" />
+          <Input
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            placeholder="Título"
+          />
           <Input
             value={description}
             onChange={(e) => setDescription(e.target.value)}

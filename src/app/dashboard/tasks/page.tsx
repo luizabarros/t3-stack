@@ -8,6 +8,7 @@ import { toast } from '@/hooks/use-toast';
 import TaskCard from '@/app/dashboard/tasks/components/TaskCard';
 import TaskFormDialog from '@/app/dashboard/tasks/components/TaskFormDialog';
 import PaginationControls from '@/app/dashboard/components/PaginationControls';
+import { Loader2 } from 'lucide-react';
 
 export default function TasksPage() {
   const [currentPage, setCurrentPage] = useState(1);
@@ -42,7 +43,13 @@ export default function TasksPage() {
     },
   });
 
-  if (isLoading) return <p>Carregando tarefas...</p>;
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center">
+        <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
+      </div>
+    )
+  }
 
   return (
     <div className="space-y-4">
@@ -58,28 +65,31 @@ export default function TasksPage() {
           Nenhuma tarefa encontrada.
         </p>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-          {tasksData?.data.map((task: Task) => (
-            <TaskCard
-              key={task.id}
-              task={task}
-              onEdit={() => setTaskBeingEdited(task)}
-              onDelete={() => deleteTaskMutation.mutate({ id: task.id })}
-              updateTask={async (data) => {
-                await updateTaskMutation.mutateAsync(data);
-              }}
-              taskBeingEdited={taskBeingEdited}
-              setTaskBeingEdited={setTaskBeingEdited}
-            />
-          ))}
-        </div>
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {tasksData?.data.map((task: Task) => (
+              <TaskCard
+                key={task.id}
+                task={task}
+                onEdit={() => setTaskBeingEdited(task)}
+                onDelete={() => deleteTaskMutation.mutate({ id: task.id })}
+                updateTask={async (data) => {
+                  await updateTaskMutation.mutateAsync(data);
+                }}
+                taskBeingEdited={taskBeingEdited}
+                setTaskBeingEdited={setTaskBeingEdited}
+              />
+            ))}
+          </div>
+        
+          <PaginationControls
+            currentPage={currentPage}
+            totalPages={tasksData?.pagination.totalPages || 1}
+            onPageChange={setCurrentPage}
+          />
+        </>
       )}
 
-      <PaginationControls
-        currentPage={currentPage}
-        totalPages={tasksData?.pagination.totalPages || 1}
-        onPageChange={setCurrentPage}
-      />
     </div>
   );
 }
